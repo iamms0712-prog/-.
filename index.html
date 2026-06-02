@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>장단 탐험대! 말붙임새 맞추기</title>
+<style>
+body{font-family:'Malgun Gothic',sans-serif;background:linear-gradient(135deg,#fff7cc,#dff7ff);margin:0;padding:20px}
+.container{max-width:800px;margin:auto;background:white;border-radius:20px;padding:30px;box-shadow:0 5px 15px rgba(0,0,0,.15)}
+h1{text-align:center;color:#ff7b00}.subtitle{text-align:center;color:#555}
+.progress{font-size:20px;font-weight:bold;color:#0077cc}
+.question{font-size:28px;text-align:center;margin:30px 0;line-height:1.8}
+.option{display:block;width:100%;padding:15px;margin:12px 0;border:none;border-radius:12px;background:#f0f8ff;font-size:20px;cursor:pointer}
+.option:hover{background:#cdeeff}
+.feedback{text-align:center;font-size:24px;margin:20px;font-weight:bold}
+.correct{color:green}.wrong{color:red}
+#nextBtn{display:none;margin:auto;padding:12px 25px;border:none;border-radius:12px;background:#ff9800;color:white;font-size:18px;cursor:pointer}
+.result{text-align:center}.score{font-size:36px;color:#0077cc;font-weight:bold}
+.restart{padding:12px 25px;border:none;border-radius:12px;background:#4caf50;color:white;font-size:18px;cursor:pointer}
+.jangdan{text-align:center;font-size:22px;color:#8e44ad;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🥁 장단 탐험대! 말붙임새 맞추기</h1>
+<p class="subtitle">국악 장단에 맞는 말붙임새를 찾아보세요!</p>
+<div id="quizArea">
+<div class="progress" id="progress"></div>
+<div class="jangdan" id="jangdan"></div>
+<div class="question" id="question"></div>
+<div id="options"></div>
+<div id="feedback" class="feedback"></div>
+<button id="nextBtn" onclick="nextQuestion()">다음 문제 ➜</button>
+</div></div>
+<script>
+const quizData=[
+{jangdan:"세마치장단",question:"'산토끼'의 올바른 말붙임새는?",options:["산 / 토 / 끼","산토 / 끼","산 / 토끼"],answer:0},
+{jangdan:"중중모리장단",question:"'강강술래'의 올바른 말붙임새는?",options:["강 / 강 / 술 / 래","강강 / 술래","강 / 강술래"],answer:0},
+{jangdan:"자진모리장단",question:"'도라지'의 올바른 말붙임새는?",options:["도 / 라 / 지","도라 / 지","도 / 라지"],answer:0},
+{jangdan:"세마치장단",question:"'아리랑'의 올바른 말붙임새는?",options:["아 / 리 / 랑","아리 / 랑","아 / 리랑"],answer:0},
+{jangdan:"중모리장단",question:"'진달래'의 올바른 말붙임새는?",options:["진 / 달 / 래","진달 / 래","진 / 달래"],answer:0},
+{jangdan:"자진모리장단",question:"'우리나라'의 올바른 말붙임새는?",options:["우 / 리 / 나 / 라","우리 / 나라","우 / 리나라"],answer:0},
+{jangdan:"세마치장단",question:"'장구소리'의 올바른 말붙임새는?",options:["장 / 구 / 소 / 리","장구 / 소리","장 / 구소리"],answer:0},
+{jangdan:"중중모리장단",question:"'풍물놀이'의 올바른 말붙임새는?",options:["풍 / 물 / 놀 / 이","풍물 / 놀이","풍 / 물놀이"],answer:0},
+{jangdan:"세마치장단",question:"'덩기덕쿵덕'의 올바른 말붙임새는?",options:["덩 / 기 / 덕 / 쿵 / 덕","덩기덕 / 쿵덕","덩 / 기덕쿵덕"],answer:0},
+{jangdan:"자진모리장단",question:"'얼쑤좋다'의 올바른 말붙임새는?",options:["얼 / 쑤 / 좋 / 다","얼쑤 / 좋다","얼 / 쑤좋다"],answer:0}
+];
+let currentQuestion=0,score=0;
+function loadQuestion(){
+const q=quizData[currentQuestion];
+progress.innerText=`${currentQuestion+1} / ${quizData.length} 문제`;
+jangdan.innerText=`🎶 ${q.jangdan}`;
+question.innerText=q.question;
+feedback.innerText="";
+nextBtn.style.display="none";
+options.innerHTML=q.options.map((o,i)=>`<button class="option" onclick="checkAnswer(${i})">${o}</button>`).join("");
+}
+function checkAnswer(selected){
+const q=quizData[currentQuestion];
+document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+if(selected===q.answer){feedback.innerHTML="✅ 정답입니다!";feedback.className="feedback correct";score++;}
+else{feedback.innerHTML=`❌ 오답! 정답은 "${q.options[q.answer]}" 입니다.`;feedback.className="feedback wrong";}
+nextBtn.style.display="block";
+}
+function nextQuestion(){currentQuestion++;currentQuestion<quizData.length?loadQuestion():showResult();}
+function showResult(){
+let m=score>=9?"국악 박사네요! 🌟":score>=7?"아주 잘했어요! 😊":score>=5?"조금만 더 연습해봐요! 👍":"다시 도전해 보아요! 💪";
+quizArea.innerHTML=`<div class="result"><h2>🎉 학습 완료!</h2><p class="score">${score}/${quizData.length}</p><h3>${m}</h3><button class="restart" onclick="location.reload()">다시 하기</button></div>`;
+}
+loadQuestion();
+</script>
+</body></html>
